@@ -14,9 +14,6 @@ public import OhbaNRW.Final
 vertices and lists of size at least `k`, all of whose smaller vertex sets satisfy Ohba's
 statement, is colourable. A counterexample gives a `MinCex`, which can be taken with maximal
 lists (`MinCex.exists_maximal`), contradicting `MinCex.false_of_maximal`.
-
-The remaining gaps (marked TODO, with `sorry`) are `MinCex.exists_nearAcc_of_frequent`
-(Lemma 3.1, `OhbaNRW.Construct`) and `MinCex.false_of_maximal` (§4, `OhbaNRW.Final`).
 -/
 
 @[expose] public section

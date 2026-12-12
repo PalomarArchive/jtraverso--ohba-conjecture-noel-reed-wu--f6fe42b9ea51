@@ -21,3 +21,10 @@ import OhbaNRW.Singletons
 #print axioms OhbaNRW.MinCex.frequent_mem_singleton
 #print axioms OhbaNRW.MinCex.card_cols_sub_le_singletons
 #print axioms OhbaNRW.MinCex.card_nbhd_add_le
+#print axioms OhbaNRW.MinCex.exists_nearAcc_of_frequent
+#print axioms OhbaNRW.MinCex.card_frequent_lt
+#print axioms OhbaNRW.MinCex.prop49
+#print axioms OhbaNRW.MinCex.card_freq_add_lt
+#print axioms OhbaNRW.MinCex.three_mul_le
+#print axioms OhbaNRW.MinCex.false_of_maximal
+#print axioms OhbaNRW.colourable_of_exact

@@ -73,50 +73,76 @@ Context `MinCex p S L k`: exactly `k` parts, `#S ≤ 2k+1`, lists `≥ k`, not c
 
 ## 4. Constructing near-acceptable colourings, §3 (file `OhbaNRW/Construct.lean`)
 
-* L3.1: `≥ k` frequent colours ⇒ near-acceptable colouring exists. Three-phase greedy:
-  phase 1 maximal acceptable partial colouring by non-`F` colours (max vertices, then max
-  parts); Claim 3.2 (every 2-part meets `V1`); phase 2 colour remaining part-residues by
-  unused frequent colours in increasing residue order; phase 3 injective into unused `F`.
-  Counting (3.1), (3.2) forces `i = 0`, `|V1| = k`, and a colour of `F` shared by two
-  vertices of `P1`.
+* L3.1 `MinCex.exists_nearAcc_of_frequent`: `≥ k` frequent colours ⇒ a near-acceptable
+  colouring exists (hence, with L2.3, `MinCex.card_frequent_lt`: fewer than `k` frequent
+  colours). Formalisation:
+  * `F` = `k` frequent colours. Phase 1 (`Ph1`): an acceptable partial colouring of `V1` by
+    colours outside `F`, maximising `|V1|·(k+1) + #parts(V1)` (lexicographic order).
+    `Ph1.improve` is the recolouring move behind (i)/(ii): a colour `c ∉ F` available on
+    `W ⊆` part `q` (uncoloured) is used at least `|W|` times on `V1` outside `q`.
+  * Claim 3.2 (`hclaim`) as in the paper (if `|V1| ≥ k+1`, phase 3 finishes at once).
+  * Phase 2, **reformulated**: instead of the ordered greedy procedure we take a set `I` of
+    parts whose residues `R_P = P - V1` have size `≥ 2`, coloured part-wise by distinct
+    colours of `F` available on the whole residue, maximising `Σ_{P∈I} |R_P|`. Two exchange
+    arguments replace the ordering: (adding a part) every unused colour of `F` misses some
+    vertex of the residue of the stuck part `q` (an outside part with the largest residue), and
+    (swapping) so does the colour of every part of `I` with a smaller residue than `q`.
+    Counting via (i)/(ii) (`hF1`–`hF45`, as in (3.1)/(3.2)) then forces `I = ∅`, `|V1| = k`,
+    `V1 ∩ q = ∅`, `|q| ≥ 3`, and a colour of `F` available on two vertices of `q`.
+  * Phase 3 (`nearAcc_of_phases`): the rest goes injectively into the unused colours of `F`.
 
-## 5. Adding colours to lists, §4 (file `OhbaNRW/Counting.lean`)
+## 5. Adding colours to lists, §4 (files `Counting`, `Singletons`, `Lemma46`, `Prop49`,
+`Arith`, `Final`)
 
 * Maximal `L` (adding any colour of `Cols` to any list makes it colourable): exists by
-  finiteness (maximise `Σ #(L v)` over bad `L' ≥ L` with `L' v ⊆ Cols`).
-* L4.1 frequent ⇒ in every singleton's list. P4.3: `≥ θ` singletons (double count
-  `Σ |N(c)|`, inequality (4.1)). C4.4 `θ + b ≤ k`. C4.5 frequent ⇔ in all singleton lists.
-* L4.6 fewer than `b` frequent colours (replace singleton lists by a common `k`-set `A_k`).
-* C4.7 no part of size 2. C4.8 `b ≤ (k+1)/2`. (4.2) `2θ < k+1-b`.
-* P4.9 for a non-frequent colour `c`: singleton set `X` with `|X| ≥ k+1-b-θ` and
-  `|⋃_X L| ≤ 2k - |N(c)|` (uses maximality, P1.13, (2.2), C2.4).
-* Choose non-frequent `c*` maximising `|N(c*)|`, `Z` = `b-1` most popular colours on `X`
-  (containing all frequent ones), `c'` most popular in `Y = N(X) - Z`; `α = k - |N(c*)| ≥ 0`.
-* P4.12: `α ≥ 2(k+1-b-2θ)` ⇒ `|N(c') ∩ X| ≥ θ` (so `c'` frequent, contradiction).
-* P4.13: `α < (k+1-b-2θ)/2`. Together: contradiction. (Rational arithmetic; clear
-  denominators, `nlinarith` on small isolated lemmas.)
+  finiteness (`MinCex.exists_maximal`).
+* L4.1 `frequent_mem_singleton`. P4.3 `card_cols_sub_le_singletons` (does **not** use
+  maximality). C4.5 `frequent_of_forall_singleton`.
+* L4.6 `card_freq_add_lt`: `#frequent + #singletons < k`, i.e. fewer than `b` frequent colours.
+  Distinct representatives `c_v ∈ L(v) - A_b` by the easy Hall lemma; the colouring for `L` is
+  built from the one for `L''` exactly as in the paper.
+* C4.7 + C4.8 `three_mul_le`: `3b + (k-b) ≤ 2k+1`.
+* (4.2) `arith_42`: `2θ ≤ s` (`s = k - b` singletons), from the double count of (4.1)
+  restricted to globally frequent colours.
+* P4.9 `prop49` via `exists_deficient` (maximum-deficiency Hall violator + Claim 2.4, the
+  argument of L2.3 isolated as a lemma).
+* `c*` non-frequent maximising `|N(c*)|`, `n = |N(c*)| ≤ k`, `γ = k - n`.
+* P4.13 `arith_413` in the weak form `γ ≤ k+1-b-2θ` (the paper proves `γ < (k+1-b-2θ)/2`).
+* P4.12 / final contradiction `arith_412`: **simplified**: instead of `Z` (the `b-1` colours most
+  common on `X`) and `Y = N(X) - Z` we use the set `F` of frequent colours itself
+  (`|F| ≤ b-1`, `F ⊆ N(X)` by L4.1). If every non-frequent colour were available for at most
+  `θ-1` vertices of `X`, double counting `Σ_{v∈X} |L(v) - F|` gives
+  `|X|(k-|F|) ≤ (|N(X)| - |F|)(θ-1)`, impossible with `|X| ≥ s+1-θ`, `|N(X)| ≤ 2k - n` and
+  `γ ≤ k+1-b-2θ`. A non-frequent colour available for `≥ θ` singletons is frequent:
+  contradiction.
 
 ## 6. Sanity checks (file `OhbaNRW/Sanity.lean`)
 
 * `K_{3,3}` is not 2-choosable (lists `{1,2},{1,3},{2,3}` on both sides): `6 > 2·2+1`.
 * `K_{2,2,2}` is 3-choosable: a corollary of the main theorem (`6 ≤ 2·3+1`).
 
-## Status (2026-12-12)
+## Status (2026-12-12, closed)
 
-Compiled module by module (`cc.sh`, global lock; never `lake build`). Axioms checked with
-`checks/Axioms.lean` (only `propext`, `Classical.choice`, `Quot.sound`, plus `sorryAx` where
-noted).
+Compiled module by module (`cc.sh`, global lock; never `lake build`). `checks/Axioms.lean`:
+every listed theorem, in particular `OhbaNRW.ohba` and `OhbaNRW.ohba_chromatic_choosable`,
+depends only on `propext`, `Classical.choice`, `Quot.sound`. No `sorry`, no axioms, no
+`native_decide` in the project.
 
-Proved (sorry-free): R1–R4 (`Basic`), §1.1 (`MinCex`: `false_of_partial`, `no_common_colour`,
-`exists_colour_injection`, `card_cols_lt`, `disjoint_lists`, `two_le_k`, `card_eq`), Claim 2.4
-(`Claim24`), Prop. 1.13 and Lemma 2.3 (`NearAcceptable`), maximal lists and Lemma 4.1
-(`Counting`), `sum_card_nbhd`, `card_nbhd_add_le`; sanity checks (`Sanity`).
+## Notes on the paper (gaps and minimal repairs)
 
-Proved modulo Lemma 3.1: `card_frequent_lt`, Prop. 4.3 `card_cols_sub_le_singletons`.
-
-Open (`sorry`, marked TODO):
-1. `MinCex.exists_nearAcc_of_frequent` — Lemma 3.1 (`OhbaNRW/Construct.lean`).
-2. `MinCex.false_of_maximal` — §4 from Cor. 4.5 to Prop. 4.13 (`OhbaNRW/Final.lean`).
-
-`OhbaNRW.ohba`, `ohba_chromaticNumber`, `ohba_chromatic_choosable`, `cocktailParty_choosable`
-depend on these two gaps; `K33_not_two_choosable` is sorry-free.
+1. **Proposition 1.13.** As stated (surjectivity only) it does not preserve
+   near-acceptability; its proof gives more, and we state that: every vertex is acceptable
+   under `g` or keeps its `f`-colour with its `g`-class inside its `f`-class
+   (`MinCex.exists_surjective`). This is what L2.3 and P4.9 use.
+2. **Claim 2.4** uses implicitly that `f` is acceptable on classes with more than one vertex;
+   it is an explicit hypothesis (`hfa`) of `MinCex.false_of_claim24`, satisfied in both uses.
+3. **Lemma 4.6.** "Clearly there are at least `k` frequent colours under `L''`": frequency
+   among singletons is measured against `θ'' = |V| - |C(L'')|`, which may differ from `θ`. Repair:
+   assume `G` is not `L''`-colourable; then `L''` is again a minimal counterexample, and
+   Proposition 4.3 (which does not use maximality) applied to `L''` gives `θ'' ≤ #singletons`,
+   so each colour of `A_k` is frequent under `L''`; Lemmas 2.3 + 3.1 for `L''` then give the
+   contradiction. The statement is unchanged.
+4. **Lemma 3.1, phase 2** is formalised by an extremal choice instead of the ordered greedy
+   procedure (§4 above); the conclusion is the same.
+5. **§4.1**: the set `Z` is replaced by the set of frequent colours, and Proposition 4.13 is
+   used in a weaker form; both are simplifications, not repairs.
