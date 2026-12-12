@@ -66,7 +66,7 @@ theorem card_ge_image_add_multi (S : Finset V) (f : V → C) :
   intro c hc
   obtain ⟨v, hv, rfl⟩ := mem_image.1 hc
   have : 1 ≤ #(cls S f (f v)) := card_pos.2 ⟨v, mem_cls.2 ⟨hv, rfl⟩⟩
-  split_ifs with h1 <;> simp <;> omega
+  split_ifs with h1 <;> omega
 
 /-- The vertices lying in multi-classes number at least twice the multi-classes. -/
 theorem two_mul_multi_le (S : Finset V) (f : V → C) :

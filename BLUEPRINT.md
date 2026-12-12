@@ -100,3 +100,23 @@ Context `MinCex p S L k`: exactly `k` parts, `#S ≤ 2k+1`, lists `≥ k`, not c
 
 * `K_{3,3}` is not 2-choosable (lists `{1,2},{1,3},{2,3}` on both sides): `6 > 2·2+1`.
 * `K_{2,2,2}` is 3-choosable: a corollary of the main theorem (`6 ≤ 2·3+1`).
+
+## Status (2026-12-12)
+
+Compiled module by module (`cc.sh`, global lock; never `lake build`). Axioms checked with
+`checks/Axioms.lean` (only `propext`, `Classical.choice`, `Quot.sound`, plus `sorryAx` where
+noted).
+
+Proved (sorry-free): R1–R4 (`Basic`), §1.1 (`MinCex`: `false_of_partial`, `no_common_colour`,
+`exists_colour_injection`, `card_cols_lt`, `disjoint_lists`, `two_le_k`, `card_eq`), Claim 2.4
+(`Claim24`), Prop. 1.13 and Lemma 2.3 (`NearAcceptable`), maximal lists and Lemma 4.1
+(`Counting`), `sum_card_nbhd`, `card_nbhd_add_le`; sanity checks (`Sanity`).
+
+Proved modulo Lemma 3.1: `card_frequent_lt`, Prop. 4.3 `card_cols_sub_le_singletons`.
+
+Open (`sorry`, marked TODO):
+1. `MinCex.exists_nearAcc_of_frequent` — Lemma 3.1 (`OhbaNRW/Construct.lean`).
+2. `MinCex.false_of_maximal` — §4 from Cor. 4.5 to Prop. 4.13 (`OhbaNRW/Final.lean`).
+
+`OhbaNRW.ohba`, `ohba_chromaticNumber`, `ohba_chromatic_choosable`, `cocktailParty_choosable`
+depend on these two gaps; `K33_not_two_choosable` is sorry-free.

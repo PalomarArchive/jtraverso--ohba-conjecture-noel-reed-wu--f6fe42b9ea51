@@ -6,6 +6,7 @@ Authors: Juan Pablo Traverso Gianini
 module
 
 public import OhbaNRW.Claim24
+public import Mathlib.Tactic.Linarith
 
 /-!
 # Surjective colourings and near-acceptable colourings (Noel–Reed–Wu, §1.1 and §2)
@@ -218,7 +219,7 @@ theorem false_of_nearAcc [Nonempty C] (h : MinCex p S L k) {f₀ : V → C}
   rcases hfreq with hglob | hsingf
   · -- Case 1: `c` is globally frequent
     have hLw : L w ⊆ N T := by
-      rw [← common_eq_of_cls_eq hwS hclsw]
+      rw [← common_eq_of_cls_eq (L := L) hwS hclsw]
       exact hcommon_N c hcT
     have hk1 := card_le_card hLw
     have hk2 := h.list_card w hwS
@@ -228,8 +229,9 @@ theorem false_of_nearAcc [Nonempty C] (h : MinCex p S L k) {f₀ : V → C}
       by_contra hcon
       simp only [not_exists, not_and, not_not] at hcon
       exact hcN (hcommon_N d hd (mem_filter.2 ⟨hTcols hcT, hcon⟩))
+    have : Nonempty V := ⟨w⟩
     choose! φ hφcls hφc using hx
-    have hmaps : Set.MapsTo φ T (S \ nbhd S L c) := by
+    have hmaps : Set.MapsTo φ (T : Set C) ((S \ nbhd S L c : Finset V) : Set V) := by
       intro d hd
       have := hφcls d hd
       exact mem_sdiff.2 ⟨(mem_cls.1 this).1, fun hn => hφc d hd (mem_nbhd.1 hn).2⟩
@@ -237,9 +239,9 @@ theorem false_of_nearAcc [Nonempty C] (h : MinCex p S L k) {f₀ : V → C}
       intro d hd e he hde
       rw [← (mem_cls.1 (hφcls d hd)).2, ← (mem_cls.1 (hφcls e he)).2, hde]
     have h1 := card_le_card_of_injOn φ hmaps hinj
-    rw [card_sdiff_of_subset (filter_subset _ _)] at h1
+    rw [card_sdiff_of_subset (show nbhd S L c ⊆ S from filter_subset _ _)] at h1
     have h2 := h.card_le
-    have : #T ≤ k := by unfold nbhd at hglob; omega
+    have : #T ≤ k := by omega
     have : (#T : ℤ) ≤ #(N T) := by exact_mod_cast (show #T ≤ #(N T) by omega)
     linarith
   · -- Case 2: `c` is frequent among singletons; Hall for the other classes (2.2)
@@ -254,16 +256,21 @@ theorem false_of_nearAcc [Nonempty C] (h : MinCex p S L k) {f₀ : V → C}
         (hT'.trans sdiff_subset)))
       have hNU : N (T ∪ T') = N T ∪ (T'.biUnion (fun d => common S L f d \ N T)) := by
         ext e
-        simp only [hNdef, biUnion_union, mem_union, mem_biUnion, mem_sdiff]
+        simp only [hNdef]
         constructor
-        · rintro (h1 | ⟨d, hd, he⟩)
-          · exact Or.inl h1
-          · by_cases heN : ∃ a ∈ T, e ∈ common S L f a
-            · exact Or.inl heN
-            · exact Or.inr ⟨d, hd, he, heN⟩
-        · rintro (h1 | ⟨d, hd, he, -⟩)
-          · exact Or.inl h1
-          · exact Or.inr ⟨d, hd, he⟩
+        · intro he
+          obtain ⟨d, hd, hed⟩ := mem_biUnion.1 he
+          by_cases heN : e ∈ T.biUnion (common S L f)
+          · exact mem_union_left _ heN
+          · rcases mem_union.1 hd with hdT | hdT'
+            · exact absurd (mem_biUnion.2 ⟨d, hdT, hed⟩) heN
+            · exact mem_union_right _ (mem_biUnion.2 ⟨d, hdT', mem_sdiff.2 ⟨hed, heN⟩⟩)
+        · intro he
+          rcases mem_union.1 he with he | he
+          · obtain ⟨d, hd, hed⟩ := mem_biUnion.1 he
+            exact mem_biUnion.2 ⟨d, mem_union_left _ hd, hed⟩
+          · obtain ⟨d, hd, hed⟩ := mem_biUnion.1 he
+            exact mem_biUnion.2 ⟨d, mem_union_right _ hd, (mem_sdiff.1 hed).1⟩
       have hdisj2 : Disjoint (N T) (T'.biUnion (fun d => common S L f d \ N T)) := by
         rw [disjoint_left]
         intro e he he'

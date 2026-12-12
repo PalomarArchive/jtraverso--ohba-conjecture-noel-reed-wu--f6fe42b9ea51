@@ -1,0 +1,16 @@
+import OhbaNRW.Sanity
+import OhbaNRW.Singletons
+
+#print axioms OhbaNRW.ohba
+#print axioms OhbaNRW.ohba_chromatic_choosable
+#print axioms OhbaNRW.K33_not_two_choosable
+#print axioms OhbaNRW.ohba_core_of_step
+#print axioms OhbaNRW.MinCex.card_eq
+#print axioms OhbaNRW.MinCex.exists_colour_injection
+#print axioms OhbaNRW.MinCex.false_of_claim24
+#print axioms OhbaNRW.MinCex.exists_surjective
+#print axioms OhbaNRW.MinCex.false_of_nearAcc
+#print axioms OhbaNRW.MinCex.exists_maximal
+#print axioms OhbaNRW.MinCex.frequent_mem_singleton
+#print axioms OhbaNRW.MinCex.card_cols_sub_le_singletons
+#print axioms OhbaNRW.MinCex.card_nbhd_add_le

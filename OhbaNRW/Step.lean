@@ -5,17 +5,18 @@ Authors: Juan Pablo Traverso Gianini
 -/
 module
 
-public import OhbaNRW.MinCex
+public import OhbaNRW.Final
 
 /-!
-# The minimal-counterexample step (WORK IN PROGRESS)
+# The minimal-counterexample step
 
 `colourable_of_exact`: a complete multipartite graph with exactly `k` parts, at most `2k+1`
 vertices and lists of size at least `k`, all of whose smaller vertex sets satisfy Ohba's
-statement, is colourable. This is the content of §§1.1–4 of Noel–Reed–Wu; the proved parts
-live in `OhbaNRW.MinCex` (and later files), see `BLUEPRINT.md`.
+statement, is colourable. A counterexample gives a `MinCex`, which can be taken with maximal
+lists (`MinCex.exists_maximal`), contradicting `MinCex.false_of_maximal`.
 
-**TODO (sorry):** the contradiction from `MinCex` (§1.13, §2, §3, §4 of the paper).
+The remaining gaps (marked TODO, with `sorry`) are `MinCex.exists_nearAcc_of_frequent`
+(Lemma 3.1, `OhbaNRW.Construct`) and `MinCex.false_of_maximal` (§4, `OhbaNRW.Final`).
 -/
 
 @[expose] public section
@@ -32,8 +33,7 @@ theorem colourable_of_exact [Nonempty C] (p : V → ℕ) (S : Finset V) (L : V �
     (hL : ∀ v ∈ S, k ≤ #(L v)) : Colourable p S L := by
   by_contra hcon
   have h : MinCex p S L k := ⟨IH, hk, hS, hL, hcon⟩
-  have hcard := h.card_eq
-  -- TODO(NRW §1.13–§4): derive `False` from the minimal counterexample `h`.
-  sorry
+  obtain ⟨L', hL', -, hmax⟩ := h.exists_maximal
+  exact hL'.false_of_maximal hmax
 
 end OhbaNRW
