@@ -2,8 +2,8 @@
 
 Author and maintainer: **Juan Pablo Traverso Gianini**. Licence: Apache-2.0 (see `LICENSE`).
 
-Source: J. A. Noel, B. A. Reed, H. Wu, *A proof of a conjecture of Ohba*, J. Graph Theory 79
-(2015), arXiv:1211.1999 (the formalization follows arXiv version 2). The formalization is by a
+Source: J. A. Noel, B. A. Reed, H. Wu, *A proof of a conjecture of Ohba*, J. Graph Theory 79(1)
+(2015) 86–102, [doi:10.1002/jgt.21819](https://doi.org/10.1002/jgt.21819), arXiv:1211.1999 (the formalization follows arXiv version 2). The formalization is by a
 different author; the paper's authors were not involved.
 
 **Theorem (Ohba's conjecture).** If `G` is a finite graph with `|V(G)| ≤ 2χ(G) + 1`, then
@@ -32,22 +32,15 @@ admits a proper colouring `G.Coloring C` choosing from the lists (`ListColourabl
 | Main theorem (`k`-colourable, `≤ 2k+1` vertices ⇒ `k`-choosable) | `ohba` |
 | Main theorem (`ch(G) = χ(G)`) | `ohba_chromatic_choosable` |
 | §1.1, complete multipartite form | `ohba_core` |
-| Corollary 1.12 (a minimal counterexample has `2k+1` vertices) | `minCex_card_eq` |
-| Corollary 1.9 (fewer colours than vertices) | `minCex_card_cols_lt` |
 | Sharpness: `K_{3,3}` is not 2-choosable | `K33_not_two_choosable` |
 | Erdős–Rubin–Taylor: `K_{2,…,2}` is `k`-choosable; `K_{2,2,2}` is 3-choosable | `cocktailParty_choosable`, `K222_three_choosable` |
-
-The two minimal-counterexample statements take the counterexample's properties as hypotheses
-(exactly `k` parts, `≤ 2k+1` vertices, lists of size `≥ k`, not colourable, every smaller
-vertex set colourable); by `ohba_core` these hypotheses never hold together. They are the
-paper's intermediate results.
 
 ## Layout
 
 | Module | Content |
 |---|---|
-| `OhbaChallenge` | Definitions (verbatim) and the eight statements with `sorry` (Mathlib only). |
-| `OhbaSolution` | The eight statements, from the library (two thin wrappers unpack `MinCex`). |
+| `OhbaChallenge` | Definitions (verbatim) and the six statements with `sorry` (Mathlib only). |
+| `OhbaSolution` | Imports the library, where the six statements are proved. |
 | `OhbaNRW/Basic` | Encoding of complete multipartite graphs (`p : V → ℕ`, `S : Finset V`), Hall, reductions. |
 | `OhbaNRW/MinCex` | §1.1: minimal counterexample, Lemma 1.5, Prop. 1.7, Cor. 1.8–1.12. |
 | `OhbaNRW/Claim24`, `NearAcceptable` | §2: Claim 2.4, Prop. 1.13 (strong form), Lemma 2.3. |
@@ -65,8 +58,7 @@ formalization, with the repairs used. None of them changes a statement of the pa
 3. Lemma 4.6: frequency under the modified lists `L''` is measured against
    `|V| - |C(L'')|`; Proposition 4.3, applied to `L''`, closes the step the paper calls clear.
 
-`checks/*.lean.txt` are the axiom and `pp.all` comparison scripts (rename to `.lean` to run);
-`scripts/*.sh` are the local per-module compilation helpers.
+`checks/*.lean.txt` are the axiom and `pp.all` comparison scripts (rename to `.lean` to run).
 
 ## Dependency (lake `require`, pinned; no code copied)
 

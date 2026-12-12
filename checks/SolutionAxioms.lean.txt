@@ -2,8 +2,6 @@ import OhbaSolution
 #print axioms OhbaNRW.ohba
 #print axioms OhbaNRW.ohba_chromatic_choosable
 #print axioms OhbaNRW.ohba_core
-#print axioms OhbaNRW.minCex_card_eq
-#print axioms OhbaNRW.minCex_card_cols_lt
 #print axioms OhbaNRW.K33_not_two_choosable
 #print axioms OhbaNRW.cocktailParty_choosable
 #print axioms OhbaNRW.K222_three_choosable
