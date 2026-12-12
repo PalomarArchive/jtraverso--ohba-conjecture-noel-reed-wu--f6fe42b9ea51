@@ -1,3 +1,7 @@
 .lake/
-paper/*.pdf
-paper/*.txt
+*.olean
+*.ilean
+.env
+.env.*
+*.log
+paper/

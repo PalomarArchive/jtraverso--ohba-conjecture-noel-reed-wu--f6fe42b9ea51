@@ -123,7 +123,7 @@ Context `MinCex p S L k`: exactly `k` parts, `#S ≤ 2k+1`, lists `≥ k`, not c
 
 ## Status (2026-12-12, closed)
 
-Compiled module by module (`cc.sh`, global lock; never `lake build`). `checks/Axioms.lean`:
+Compiled module by module (`cc.sh`, global lock; never `lake build`). `checks/Axioms.lean.txt`:
 every listed theorem, in particular `OhbaNRW.ohba` and `OhbaNRW.ohba_chromatic_choosable`,
 depends only on `propext`, `Classical.choice`, `Quot.sound`. No `sorry`, no axioms, no
 `native_decide` in the project.

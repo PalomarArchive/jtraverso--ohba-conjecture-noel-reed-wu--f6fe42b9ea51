@@ -1,0 +1,30 @@
+{
+  "challenge_module": "OhbaChallenge",
+  "solution_module": "OhbaSolution",
+  "theorem_names": [
+    "OhbaNRW.ohba",
+    "OhbaNRW.ohba_chromatic_choosable",
+    "OhbaNRW.ohba_core",
+    "OhbaNRW.minCex_card_eq",
+    "OhbaNRW.minCex_card_cols_lt",
+    "OhbaNRW.K33_not_two_choosable",
+    "OhbaNRW.cocktailParty_choosable",
+    "OhbaNRW.K222_three_choosable"
+  ],
+  "definition_names": [
+    "LeanPool.K5MinorFreeChoosability.ListColourable",
+    "LeanPool.K5MinorFreeChoosability.ChoosableWith",
+    "OhbaNRW.IsAcceptable",
+    "OhbaNRW.Colourable",
+    "OhbaNRW.numParts",
+    "OhbaNRW.OhbaBelow",
+    "OhbaNRW.cols",
+    "OhbaNRW.cocktailParty"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

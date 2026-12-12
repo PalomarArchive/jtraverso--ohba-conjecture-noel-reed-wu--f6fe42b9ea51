@@ -1,0 +1,179 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Ohba's conjecture: chromatic-choosability of graphs on at most 2χ(G)+1 vertices (Noel–Reed–Wu)"
+  description: >-
+    A Lean 4 / Mathlib proof of Ohba's conjecture as proved by Noel, Reed and Wu (A proof of a
+    conjecture of Ohba, J. Graph Theory 79 (2015); arXiv:1211.1999): every finite graph G with
+    |V(G)| <= 2 chi(G) + 1 satisfies ch(G) = chi(G). List colourings use the definitions
+    ListColourable and ChoosableWith of PALOMAR-2026-10-15-000005 v2 (imported, not copied):
+    ListColourable G L means there is a proper colouring c : G.Coloring C with c v in L v for
+    every v; ChoosableWith G C k means every assignment of lists L v : Finset C with at least k
+    elements is ListColourable. (1) OhbaNRW.ohba: for every finite vertex type V, every graph G
+    on V, every k with G.Colorable k and card V <= 2k + 1, and every colour type C (in any
+    universe, possibly empty), ChoosableWith G C k. (2) OhbaNRW.ohba_chromatic_choosable: if
+    card V <= 2 chi + 1 with chi = G.chromaticNumber.toNat (finite for finite V), then G is
+    ChoosableWith over every colour type with chi colours, and ChoosableWith G (Fin k) k implies
+    chi <= k; together ch(G) = chi(G). (3) OhbaNRW.ohba_core, the complete multipartite form
+    used in the proof: a complete multipartite graph is encoded by a part map p : V -> ℕ and a
+    vertex set S : Finset V (u, v adjacent iff p u != p v); if S meets at most k parts
+    (numParts p S = #(S.image p) <= k), #S <= 2k + 1 and every list L v (v in S) has at least k
+    colours of a nonempty type C with decidable equality, then there is f : V -> C with
+    f v in L v on S and f u != f v whenever p u != p v (Colourable p S L). (4) Corollaries 1.12
+    and 1.9 for a minimal counterexample, with the minimal counterexample written out as
+    hypotheses: exactly k parts, #S <= 2k + 1, lists of size >= k, not Colourable, and Ohba's
+    statement for every smaller vertex set with the same part map and colour type (OhbaBelow);
+    then #S = 2k + 1 (minCex_card_eq) and the union of the lists has fewer than #S colours
+    (minCex_card_cols_lt). By (3) these hypotheses are never satisfied; the two statements are
+    the paper's intermediate results, proved before and used for the main theorem. (5) Sanity
+    checks: K_{3,3} (6 > 2·2 + 1 vertices) is not 2-choosable over ℕ
+    (K33_not_two_choosable, lists {1,2}, {1,3}, {2,3} on both sides); the complete k-partite
+    graph K_{2,...,2} (cocktailParty k on Fin k × Fin 2, adjacency by different first
+    coordinates) is k-choosable over every colour type (cocktailParty_choosable, the
+    Erdős–Rubin–Taylor theorem, a corollary of (1)); K_{2,2,2} is 3-choosable over ℕ
+    (K222_three_choosable).
+  authors:
+    - "Juan Pablo Traverso Gianini"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Juan Pablo Traverso Gianini"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C15"]
+
+repository:
+  role: "substantive-development"
+
+sources:
+  - title: "A proof of a conjecture of Ohba"
+    authors:
+      - "Jonathan A. Noel"
+      - "Bruce A. Reed"
+      - "Hehui Wu"
+    id: "arXiv:1211.1999"
+    type: "paper"
+    location: >-
+      Main theorem (Ohba's conjecture), with Sections 1.1 (Lemma 1.5, Proposition 1.7,
+      Corollaries 1.8 to 1.12, Proposition 1.13), 2 (Lemma 2.3, Claim 2.4), 3 (Lemma 3.1,
+      Claim 3.2) and 4 (Lemma 4.1, Proposition 4.3, Corollaries 4.4 to 4.8, inequality (4.2),
+      Propositions 4.9, 4.12 and 4.13). Published in J. Graph Theory 79 (2015); the
+      formalization follows arXiv version 2 (4 February 2014).
+    relationship: "formalizes"
+    note: >-
+      The whole proof is formalized, following the paper's minimal-counterexample structure
+      (complete k-partite graph on 2k + 1 vertices, near-acceptable colourings, frequent
+      colours, maximal lists). Errata / gaps repaired (none changes a statement of the paper):
+      (a) Proposition 1.13 as stated (a surjective proper colouring onto the colour set) does
+      not by itself preserve near-acceptability, which Lemma 2.3 and Proposition 4.9 need; its
+      proof gives more (every vertex is acceptably coloured or keeps its colour, with its new
+      colour class inside the old one), and this stronger form is stated and used
+      (MinCex.exists_surjective). (b) Claim 2.4 implicitly uses that the colouring is acceptable
+      on colour classes with more than one vertex; this is an explicit hypothesis of
+      MinCex.false_of_claim24, satisfied in both uses. (c) In Lemma 4.6 the paper asserts that
+      there are "clearly" at least k frequent colours under the modified lists L''; frequency
+      among singletons is measured against |V| - |C(L'')|, which can differ from |V| - |C|. The
+      repair: if G is not L''-colourable, L'' is again a minimal counterexample, and
+      Proposition 4.3 (which does not use maximality of the lists) applied to L'' shows that
+      every colour of A_k is frequent under L''; Lemmas 2.3 and 3.1 then give the contradiction.
+      Reformulations (not repairs): phase 2 of Lemma 3.1 is an extremal choice instead of the
+      ordered greedy procedure; in Section 4.1 the set Z of the b - 1 most common colours is
+      replaced by the set of frequent colours; Proposition 4.13 is used in the weaker form
+      gamma <= k + 1 - b - 2 theta. The formalization is by a different author; the paper's
+      authors were not involved.
+    license: "all rights reserved"
+    author_endorsement: "none"
+
+related_formalizations:
+  - id: "PALOMAR-2026-10-15-000005 v2 (jtraverso/planar-list-colouring @ 5b26212)"
+    relationship: "builds-on"
+    note: >-
+      Pinned dependency. Its module LeanPool.K5MinorFreeChoosability.Basic (Mathlib only) is
+      imported for the definitions ListColourable and ChoosableWith, which the Challenge states
+      verbatim. No code is copied; no theorem of the entry is used.
+
+status:
+  scope: >-
+    The complete proof of Ohba's conjecture (Noel–Reed–Wu) for finite graphs and lists over an
+    arbitrary colour type. Eight compared statements: the main theorem in two forms, its
+    complete multipartite form, two properties of a minimal counterexample (Corollaries 1.12
+    and 1.9) and three sanity checks. The other intermediate results of the paper are proved in
+    the library OhbaNRW (14 modules) but not compared. Not formalized: Section 5 of the paper
+    (open problems and later results).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+fidelity:
+  divergences: >-
+    (a) ch(G) and chi(G) are not defined as numbers: ch(G) = chi(G) is stated as
+    choosability with chi(G) colours over every colour type together with the failure of
+    ChoosableWith G (Fin k) k for k < chi(G) (lists over Fin k with all k colours give an
+    ordinary k-colouring); chi(G) is G.chromaticNumber.toNat, finite because V is finite. (b)
+    Lists are Finsets over an arbitrary colour type C, in any universe; for empty C and
+    nonempty V the hypothesis forces k = 0, and then G.Colorable 0 forces V to be empty. (c)
+    The proof reduces, as the paper does, to complete k-partite graphs with exactly k parts
+    (adding edges), encoded by a part map p : V -> ℕ and a vertex set S; the minimal
+    counterexample is a structure MinCex with Ohba's statement for all smaller vertex sets of
+    the same part map (OhbaBelow) as the induction hypothesis; in the Challenge its fields are
+    written out as hypotheses. (d) The paper's colour set C is the union of the lists
+    (cols S L); colours outside every list play no role. (e) Section 4 assumes maximal lists:
+    adding any colour of the union to any list makes the graph colourable; their existence is
+    proved by finiteness (MinCex.exists_maximal). See sources.note for the three repaired gaps
+    and the reformulations.
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code (Anthropic)"
+      tool_setup: >-
+        Blueprint (BLUEPRINT.md), the library OhbaNRW/*.lean, the sanity checks and the Palomar
+        packaging, written under the author's direction. Compiled module by module with lean
+        against the pinned dependency (no lake build of Mathlib), #print axioms, and a
+        comparison of the elaborated Challenge and Solution statements and definitions (pp.all,
+        checks/Print*.lean.txt) (Lean v4.35.0-rc3, Mathlib
+        c55e6e786f49471c72fbddbec5415808896aec1e).
+      cost:
+        wall_time: "about one day, two sessions, not tracked precisely"
+        spend_usd: "subscription-based"
+        hardware: "author's Windows workstation"
+      prompting_notes: "Natural-language instructions in Spanish, directed by the author."
+  spend_usd: "subscription-based"
+  notes: >-
+    The result was chosen by the human author. The Lean proofs are AI-generated (Claude Opus 5.5
+    via Claude Code) and mechanically verified: no sorry, axioms limited to propext,
+    Classical.choice and Quot.sound, identical elaborated statements and definitions in the
+    Challenge and the Solution.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5 (AI agent in Claude Code, acting for the author)"
+  notes: >-
+    Agent review, separate from the mechanical verification. The statements were compared with
+    the paper's main theorem and Corollaries 1.9 and 1.12. Degenerate cases were checked: empty
+    vertex type, empty colour type (handled in ohba), k = 0 and k = 1, the sharpness example
+    K_{3,3} (6 > 2·2 + 1 vertices, not 2-choosable) and K_{2,2,2} (3-choosable). Gaps of the
+    paper found during the formalization are listed in sources.note and BLUEPRINT.md. No
+    independent human review has been performed. The result is published; no mathematical
+    novelty is claimed.
+
+alignment:
+  namespace: "OhbaNRW"
+  statements:
+    - {source: "Main theorem (Ohba's conjecture): k-colourable and |V| <= 2k + 1 imply k-choosable", lean: "OhbaNRW.ohba", module: "OhbaChallenge", status: "proved"}
+    - {source: "Main theorem: |V(G)| <= 2 chi(G) + 1 implies ch(G) = chi(G)", lean: "OhbaNRW.ohba_chromatic_choosable", module: "OhbaChallenge", status: "proved"}
+    - {source: "Section 1.1 (reduction to complete multipartite graphs)", lean: "OhbaNRW.ohba_core", module: "OhbaChallenge", status: "proved"}
+    - {source: "Corollary 1.12", lean: "OhbaNRW.minCex_card_eq", module: "OhbaChallenge", status: "proved"}
+    - {source: "Corollary 1.9", lean: "OhbaNRW.minCex_card_cols_lt", module: "OhbaChallenge", status: "proved"}
+    - {source: "Section 1 (the bound 2 chi + 1 is best possible: K_{3,3}, with 2 chi + 2 vertices, is not 2-choosable)", lean: "OhbaNRW.K33_not_two_choosable", module: "OhbaChallenge", status: "proved"}
+    - {source: "Section 1 (Erdős–Rubin–Taylor: K_{2,...,2} is chromatic-choosable, implied by Ohba's conjecture)", lean: "OhbaNRW.cocktailParty_choosable", module: "OhbaChallenge", status: "proved"}
+    - {source: "Section 1 (instance: K_{2,2,2} is 3-choosable)", lean: "OhbaNRW.K222_three_choosable", module: "OhbaChallenge", status: "proved"}
+
+acknowledgements: >-
+  Mathlib and the Lean community.

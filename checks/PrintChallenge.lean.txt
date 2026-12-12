@@ -1,0 +1,18 @@
+import OhbaChallenge
+set_option pp.all true
+#check @OhbaNRW.ohba
+#check @OhbaNRW.ohba_chromatic_choosable
+#check @OhbaNRW.ohba_core
+#check @OhbaNRW.minCex_card_eq
+#check @OhbaNRW.minCex_card_cols_lt
+#check @OhbaNRW.K33_not_two_choosable
+#check @OhbaNRW.cocktailParty_choosable
+#check @OhbaNRW.K222_three_choosable
+#print LeanPool.K5MinorFreeChoosability.ListColourable
+#print LeanPool.K5MinorFreeChoosability.ChoosableWith
+#print OhbaNRW.IsAcceptable
+#print OhbaNRW.Colourable
+#print OhbaNRW.numParts
+#print OhbaNRW.OhbaBelow
+#print OhbaNRW.cols
+#print OhbaNRW.cocktailParty
