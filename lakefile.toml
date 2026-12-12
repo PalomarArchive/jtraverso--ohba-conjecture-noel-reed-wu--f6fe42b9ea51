@@ -1,0 +1,21 @@
+name = "ohba_nrw"
+version = "0.1.0"
+defaultTargets = ["OhbaNRW"]
+requiresModuleSystem = true
+
+[leanOptions]
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0-rc3"
+
+[[require]]
+name = "planar_choosability"
+git = "https://github.com/jtraverso/planar-list-colouring"
+rev = "5b262124ae6c99661cf1e75bd0351cc7faab80c5"
+
+[[lean_lib]]
+name = "OhbaNRW"
+globs = ["OhbaNRW.+"]
